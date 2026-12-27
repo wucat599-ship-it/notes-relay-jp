@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: notes-relay-jp
+    runtime: node
+    region: singapore
+    plan: free
+    buildCommand: npm install
+    startCommand: node index.js
+    envVars:
+      - key: UUID
+        sync: false
+      - key: UR_HOST
+        sync: false
+      - key: UR_PORT
+        value: "7124"
+      - key: UR_TOKEN
+        sync: false
+      - key: WS_PATH
+        value: /ws-jp
